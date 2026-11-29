@@ -1,86 +1,61 @@
-<div align="center">
+# Kryshsna Cerda — Aportes al proyecto Ecoterra
 
-<img src="src/imports/logo_ecoterra.png" alt="EcoTerra Logo" width="320" />
+Esta rama reúne mis aportes al desarrollo de las predicciones de tiempo de llegada y precio, mi participación en las pruebas y la documentación del proyecto.
 
-# 🌍 EcoTerra — Sistema de Gestión Operativa, Facturación e Inteligencia Artificial
+## Modelos predictivos y panel de inteligencia artificial
 
-[![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black)]
-[![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind_CSS-38BDF8?style=for-the-badge&logo=tailwind-css&logoColor=white)]
-[![Django REST](https://img.shields.io/badge/Backend-Django_REST_Framework-092E20?style=for-the-badge&logo=django&logoColor=white)]
-[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)]
-[![Scikit-Learn](https://img.shields.io/badge/AI/ML-Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)]
-[![Python](https://img.shields.io/badge/Language-Python_3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)]
+- Implementación original de los modelos Random Forest para estimar tiempo de llegada y precio.
+- Preprocesamiento, entrenamiento, evaluación y almacenamiento portable de los modelos entrenados.
+- Integración de los endpoints con Django y conexión de los formularios del panel de React con la API.
+- Validación de fechas y año de embarque, selección de CLP y USD y permisos individuales para las predicciones de llegada y precio.
 
-<p align="center">
-  <b>Sistema integral para la centralización de clientes, inventario, cotizaciones, facturación y análisis predictivo en el control de polvo y estabilización de caminos.</b>
-</p>
+**Código de mi aporte:** [modelos y endpoints](development/backend/predicciones/) y [panel de predicciones](development/src/modules/IaPanel.tsx).
 
-[📌 Descripción General](#-descripción-general) •
-[✨ Módulos y Funcionalidades](#-módulos-y-funcionalidades) •
-[🤖 Modelos de Inteligencia Artificial](#-modelos-de-inteligencia-artificial) •
-[🏗️ Arquitectura](#️-arquitectura-del-sistema) •
-[🛠️ Stack Tecnológico](#️-stack-tecnológico) •
-[🚀 Instalación y Despliegue](#-instalación-y-configuración) •
-[👥 Equipo](#-equipo-de-desarrollo)
+El código conservado en esta rama es una selección de la implementación original del commit [542bbb1](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/commit/542bbb1). Los commits posteriores se identifican en el historial de esta página. El sistema completo y las actualizaciones del equipo se encuentran en la rama [development](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/tree/development).
 
----
+## Pruebas y documentación
 
-</div>
+Mis aportes incluyen la elaboración y actualización de fichas y retrospectivas de los sprints 3, 4 y 5, la consolidación del plan de pruebas y la organización de evidencias. También participé en las pruebas junto con el equipo y publiqué los archivos de prueba del backend entregados para respaldar ese trabajo compartido.
 
-## 📌 Descripción General
+- [Archivos de pruebas del backend](development/backend/).
+- [Evidencias de pruebas de los sprints](docs/Fase%202/Evidencias%20Proyecto/evidencias/).
+- [Plan consolidado de pruebas en Word](docs/Fase%202/Evidencias%20Proyecto/docs/05_pruebas/plan_pruebas.docx).
+- [Documento de inicio](docs/Fase%202/Evidencias%20Proyecto/docs/01_inicio/Documento%20de%20inicio.docx), [Definition of Done](docs/Fase%202/Evidencias%20Proyecto/agil/Definition%20of%20Done.docx) y [diseño del sistema](docs/Fase%202/Evidencias%20Proyecto/docs/04_diseno/Documento%20de%20dise%C3%B1o%20del%20sistema.docx): actualización y organización de las versiones entregadas para el proyecto.
 
-**EcoTerra** es una empresa especializada en soluciones con polímeros para el control de polvo y la estabilización de caminos en áreas industriales y mineras. Parte de sus productos son adquiridos en Estados Unidos y trasladados a Chile vía transporte marítimo.
+| Sprint | Ficha en mi rama | Retrospectiva en mi rama |
+| --- | --- | --- |
+| 3 | [Ficha Sprint 3](docs/Fase%203/Evidencias%20Proyecto/agil/sprints/Ficha%20de%20Sprint%203.docx) | [Retrospectiva Sprint 3](docs/Fase%203/Evidencias%20Proyecto/agil/retrospectivas/Retrospectiva%20Sprint%203.docx) |
+| 4 | [Ficha Sprint 4](docs/Fase%204/Evidencias%20Proyecto/agil/sprints/Ficha%20de%20Sprint%204.docx) | [Retrospectiva Sprint 4](docs/Fase%204/Evidencias%20Proyecto/agil/retrospectivas/Retrospectiva%20Sprint%204.docx) |
+| 5 | [Ficha Sprint 5](docs/Fase%205/Evidencias%20Proyecto/agil/sprints/Ficha%20de%20Sprint%205.docx) | [Retrospectiva Sprint 5](docs/Fase%205/Evidencias%20Proyecto/agil/retrospectivas/Retrospectiva%20Sprint%205.docx) |
 
-Este proyecto corresponde a un **Sistema de Gestión de Inventario, Cotizaciones, Facturación y Predicciones con IA**, diseñado para centralizar la operación logística y comercial, permitiendo una toma de decisiones informada basada en modelos analíticos.
+## Documentación publicada en la rama docs
 
-> **Proyecto Capstone** — Ingeniería en Informática (Versión 1.1)
+La documentación compartida del proyecto está organizada en la rama [docs](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/tree/docs). Allí también publiqué las versiones finales de las fichas, retrospectivas y plan de pruebas, y colaboré con la organización y publicación del manual técnico, el cierre y la matriz de trazabilidad entregados por el equipo.
 
----
+- Sprint 3: [ficha PDF](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/blob/docs/Fase%202/Evidencias%20Proyecto/agil/sprints/fichaSprint_03.pdf) y [retrospectiva PDF](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/blob/docs/Fase%202/Evidencias%20Proyecto/agil/retrospectivas/retrospectivaSprint_03.pdf).
+- Sprint 4: [ficha PDF](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/blob/docs/Fase%202/Evidencias%20Proyecto/agil/sprints/fichaSprint_04.pdf) y [retrospectiva PDF](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/blob/docs/Fase%202/Evidencias%20Proyecto/agil/retrospectivas/retrospectivaSprint_04.pdf).
+- Sprint 5: [ficha PDF](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/blob/docs/Fase%202/Evidencias%20Proyecto/agil/sprints/fichaSprint_05.pdf) y [retrospectiva PDF](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/blob/docs/Fase%202/Evidencias%20Proyecto/agil/retrospectivas/retrospectivaSprint_05.pdf).
+- [Plan de pruebas PDF](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/blob/docs/Fase%202/Evidencias%20Proyecto/docs/05_pruebas/plan_pruebas.pdf).
+- [Manual técnico](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/blob/docs/Fase%202/Evidencias%20Proyecto/docs/06_despliegue/manual_tecnico.pdf).
+- [Cierre e innovación](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/blob/docs/Fase%202/Evidencias%20Proyecto/docs/07_cierre/cierre_e_innovacion.pdf).
+- [Matriz de trazabilidad](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/blob/docs/Fase%202/Evidencias%20Proyecto/docs/trazabilidad.xlsx).
 
-## ✨ Módulos y Funcionalidades
+## Reflexión individual
 
-El sistema está estructurado en tres módulos clave:
+- [Diario de reflexión Fase 1](docs/Fase%201/Evidencias%20Individuales/CERDA_KRYSHSNA_1.2_APT122_DiarioReflexionFase1.docx).
+- [Diario de reflexión Fase 2](docs/Fase%202/Evidencias%20Individuales/CERDA_KRYSHSNA_2.1_APT122_DiarioReflexionFase2.docx).
+- [Diario de reflexión Fase 3](docs/Fase%203/Evidencias%20Individuales/CERDA_KRYSHSNA_3.1_APT122_DiarioReflexionFase3.docx).
 
-### 📦 1. Gestión Operativa e Inventario
-* **Clientes y Direcciones:** Registro de clientes y soporte para múltiples direcciones de despacho.
-* **Productos y Lotes:** Control detallado de características, envases, ubicación y fechas de fabricación/vencimiento.
-* **Control de Inventario:** Consulta de existencias en tiempo real y registro de movimientos de entrada, salida y ajuste.
-* **Gestión de Proveedores:** Administración básica mediante operaciones CRUD.
-* **Usuarios y Seguridad:** Control de acceso basado en roles y autenticación.
+## Historial del aporte
 
-### 📄 2. Cotizaciones y Facturación
-* **Ciclo Comercial:** Creación y consulta de cotizaciones, vinculación con Órdenes de Compra (OC) y generación de facturas.
-* **Gestión de Documentos:** Emisión de facturas detalladas y notas de crédito asociadas.
-* **Seguridad en PDFs:** Generación de documentos comerciales en PDF no editables con almacenamiento seguro.
-* **Notificaciones:** Envío directo de cotizaciones y facturas por correo electrónico.
+- [ee4d400](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/commit/ee4d400) implementa el modelo de llegada.
+- [fcf3c39](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/commit/fcf3c39) implementa el modelo de precio.
+- [fd08ffd](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/commit/fd08ffd) integra ambos endpoints en Django.
+- [1bbde78](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/commit/1bbde78) conecta los formularios con la API.
+- [d90e3d9](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/commit/d90e3d9) valida las fechas y el año de embarque.
+- [4e3829b](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/commit/4e3829b) incorpora CLP y USD.
+- [542bbb1](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/commit/542bbb1) guarda los modelos entrenados en formato portable.
+- [4de37fd](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/commit/4de37fd) identifica Random Forest y ajusta el diseño de los formularios.
+- [4b87ba4](https://github.com/aravegac/Proyecto-Sistema-Ecoterra/commit/4b87ba4) asigna permisos individuales a llegada y precio.
 
-### 🧠 3. Módulo de Inteligencia Artificial
-* Integración de modelos predictivos que actúan como apoyo analítico para la gestión comercial y la reposición de stock.
-
----
-
-## 🤖 Modelos de Inteligencia Artificial
-
-Desarrollados en **Python** utilizando **Scikit-Learn**, orientados al apoyo en la toma de decisiones:
-
-| Modelo | Entradas (Features) | Salida (Target) | Propósito |
-| :--- | :--- | :--- | :--- |
-| **⏱️ Tiempo de Llegada** | Puerto de origen, Naviera, Tipo de carga, Mes | Días estimados de arribo | Estimar tiempos de traslado marítimo EE.UU. ➔ Chile. |
-| **💰 Predicción de Precio** | Producto, Fecha, Cantidad | Precio esperado ($) | Proyectar variaciones de precios basadas en historial de ventas. |
-| **📊 Reposición de Stock** | Stock actual, Ventas promedio, Stock mínimo | Días restantes antes del desabastecimiento | Planificar compras y evitar quiebres de inventario. |
-
----
-
-## 🏗️ Arquitectura del Sistema
-
-El sistema utiliza una arquitectura cliente-servidor por capas:
-
-```mermaid
-graph TD
-    A[Actor: Usuario / Operador] -->|HTTP / REST| B[Frontend: React + Tailwind CSS]
-    B -->|API REST| C[Backend: Django REST Framework]
-    C -->|Acceso a Datos| D[(BD: PostgreSQL)]
-    C -->|Solicitud de Predicciones| E[Módulo IA: Scikit-Learn]
-    E -->|Modelos| F1[Predicción Tiempo Llegada]
-    E -->|Modelos| F2[Predicción Precio]
-    E -->|Modelos| F3[Predicción Reposición Stock]
+Los datos de entrenamiento de esta entrega son simulados. La rama compartida incorpora cambios posteriores, entre ellos el entrenamiento del precio con facturas reales.
