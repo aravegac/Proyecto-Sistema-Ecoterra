@@ -1,6 +1,6 @@
-# Aporte de Araceli Vega al proyecto Ecoterra
+# Aporte de Araceli Vega al proyecto Sistema Ecoterra
 
-Esta carpeta reúne los principales aportes realizados por **Araceli Vega** al proyecto Ecoterra, tanto en el desarrollo de funcionalidades del sistema como en la documentación técnica, planificación y verificación del software.
+Esta carpeta reúne los principales aportes realizados por **Araceli Vega** al proyecto Sistema Ecoterra, tanto en el desarrollo de funcionalidades del sistema como en la documentación técnica, planificación y verificación del software.
 
 Las contribuciones abarcan principalmente la seguridad y gestión de permisos, los movimientos de inventario, la integración y optimización del módulo de predicción de stock, las notificaciones, las mejoras de interfaz y la elaboración de documentación del proyecto.
 
@@ -218,4 +218,4 @@ Contiene la documentación y las evidencias del proyecto:
 
 ---
 
-**Resumen de contribuciones:** Mi participación en EcoTerra estuvo orientada al desarrollo y fortalecimiento de funcionalidades transversales del sistema, especialmente la seguridad y autorización, la gestión de inventario, la integración y optimización de las predicciones de stock, las notificaciones y las mejoras de interfaz. También contribuí a la elaboración y actualización de la documentación técnica y de planificación, además de participar junto a Kryshsna Cerda en las actividades de pruebas y recopilación de evidencias del proyecto.
+**Resumen de contribuciones:** Mi participación en Sistema Ecoterra estuvo orientada al desarrollo y fortalecimiento de funcionalidades transversales del sistema, especialmente la seguridad y autorización, la gestión de inventario, la integración y optimización de las predicciones de stock, las notificaciones y las mejoras de interfaz. También contribuí a la elaboración y actualización de la documentación técnica y de planificación, además de participar junto a Kryshsna Cerda en las actividades de pruebas y recopilación de evidencias del proyecto.
