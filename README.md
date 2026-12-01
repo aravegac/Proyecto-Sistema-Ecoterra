@@ -1,186 +1,94 @@
-<div align="center">
+# 👤 Benjamin Mateluna: aportes al proyecto EcoTerra
 
-<img src="src/imports/logo_ecoterra.png" alt="EcoTerra Logo" width="320" />
+**Rama:** `BenjaminMateluna` · **Repositorio:** [r3xyzz/Proyecto-Sistema-Ecoterra](https://github.com/r3xyzz/Proyecto-Sistema-Ecoterra)
+**Periodo de trabajo:** 24 de septiembre al 8 de noviembre de 2026 · **Commits propios:** ~105
 
-# 🌍 EcoTerra — Sistema de Gestión Operativa, Facturación e Inteligencia Artificial
-
-[![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black)]
-[![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind_CSS-38BDF8?style=for-the-badge&logo=tailwind-css&logoColor=white)]
-[![Django REST](https://img.shields.io/badge/Backend-Django_REST_Framework-092E20?style=for-the-badge&logo=django&logoColor=white)]
-[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)]
-[![Scikit-Learn](https://img.shields.io/badge/AI/ML-Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)]
-[![Python](https://img.shields.io/badge/Language-Python_3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)]
-
-<p align="center">
-  <b>Sistema integral para la centralización de clientes, inventario, cotizaciones, facturación y análisis predictivo en el control de polvo y estabilización de caminos.</b>
-</p>
-
-[📌 Descripción General](#-descripción-general) •
-[✨ Módulos y Funcionalidades](#-módulos-y-funcionalidades) •
-[🤖 Modelos de Inteligencia Artificial](#-modelos-de-inteligencia-artificial) •
-[🏗️ Arquitectura](#️-arquitectura-del-sistema) •
-[🛠️ Stack Tecnológico](#️-stack-tecnológico) •
-[🚀 Instalación y Despliegue](#-instalación-y-configuración) •
-[👥 Equipo](#-equipo-de-desarrollo)
+Este documento resume lo que desarrollé dentro de **EcoTerra**, el sistema de gestión operativa, facturación e IA del equipo. El sistema usa **React + TypeScript (Vite, Tailwind)** en el frontend, **Django REST Framework** en el backend y **PostgreSQL en Supabase** como base de datos.
 
 ---
 
-</div>
+## 🧭 Resumen general
 
-## Instalación y configuración
-
-### Requisitos previos
-
-- Python 3.12 o superior
-- Node.js 20 o superior
-- `pnpm`
-
-### 1. Instalar dependencias del frontend
-
-Desde la raíz del proyecto:
-
-```powershell
-pnpm install
-```
-
-Si `pnpm` no está instalado:
-
-```powershell
-corepack enable
-corepack prepare pnpm@10 --activate
-```
-
-### 2. Crear el entorno virtual del backend
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-Si PowerShell bloquea la activación del entorno virtual, ejecutar una vez:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
-
-Después, repetir:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-### 3. Configurar la base de datos existente
-
-Completa `DATABASE_URL` en `.env.local` con la cadena de conexión de Supabase.
-Las tablas ya existen en Supabase; por eso **no ejecutes `migrate` ni `makemigrations` contra esa base**.
-El proyecto usa los modelos con `managed = False` fuera del entorno de pruebas para evitar cambios de esquema.
-
-Para crear un usuario administrador de Django:
-
-```powershell
-py backend\manage.py createsuperuser
-```
-
-### 4. Ejecutar frontend y backend juntos
-
-Desde la raíz del proyecto, con el entorno virtual activo:
-
-```powershell
-pnpm dev
-```
-
-La aplicación se abrirá en el puerto que muestre Vite, normalmente:
-
-```text
-http://localhost:8443
-```
-
-El backend se inicia automáticamente en:
-
-```text
-http://localhost:8000
-```
-
-No es necesario abrir una segunda terminal. Si el puerto `8443` está ocupado, Vite seleccionará automáticamente otro puerto libre.
-
-### 5. Ejecutar las pruebas
-
-```powershell
-py backend\manage.py test clientes
-pnpm build
-```
-
-### Comandos útiles del backend
-
-```powershell
-py backend\manage.py check
-py backend\manage.py runserver 0.0.0.0:8000
-```
-
-### Detener la aplicación
-
-En la terminal donde se ejecuta `pnpm dev`, presionar:
-
-```text
-Ctrl+C
-```
-
-## 📌 Descripción General
-
-**EcoTerra** es una empresa especializada en soluciones con polímeros para el control de polvo y la estabilización de caminos en áreas industriales y mineras. Parte de sus productos son adquiridos en Estados Unidos y trasladados a Chile vía transporte marítimo.
-
-Este proyecto corresponde a un **Sistema de Gestión de Inventario, Cotizaciones, Facturación y Predicciones con IA**, diseñado para centralizar la operación logística y comercial, permitiendo una toma de decisiones informada basada en modelos analíticos.
-
-> **Proyecto Capstone** — Ingeniería en Informática (Versión 1.1)
+Trabajé como desarrollador **full-stack**. Me encargué sobre todo de los módulos comerciales del sistema: **clientes, cotizaciones, órdenes de compra, facturación y notas de crédito**. También me ocupé de la conexión con la base de datos, de la generación de PDFs y de corregir errores en toda la aplicación (sesión, usuarios, inventario, dashboard).
 
 ---
 
-## ✨ Módulos y Funcionalidades
+## 🧩 Aportes por módulo
 
-El sistema está estructurado en tres módulos clave:
+### 1. Clientes y direcciones
+- Creé los **modelos Django** de clientes y direcciones, y el **CRUD completo en la API**.
+- En el frontend, conecté los botones de crear, editar y eliminar clientes.
+- Hice que un cliente pueda tener **varias direcciones**, pero solo **una principal**.
+- Agregué la **validación de RUT** chileno. Si el cliente no es chileno, el RUT no es obligatorio y se guarda como "No Posee".
+- Agregué los selectores de **país y región**.
+- Escribí las pruebas del módulo (`backend/clientes/tests.py`).
 
-### 📦 1. Gestión Operativa e Inventario
-* **Clientes y Direcciones:** Registro de clientes y soporte para múltiples direcciones de despacho.
-* **Productos y Lotes:** Control detallado de características, envases, ubicación y fechas de fabricación/vencimiento.
-* **Control de Inventario:** Consulta de existencias en tiempo real y registro de movimientos de entrada, salida y ajuste.
-* **Gestión de Proveedores:** Administración básica mediante operaciones CRUD.
-* **Usuarios y Seguridad:** Control de acceso basado en roles y autenticación.
+### 2. Base de datos e infraestructura
+- Conecté el backend directamente a **Supabase (PostgreSQL)** y ajusté `settings.py`.
+- Hice que **todos los PDFs se guarden en un bucket de Supabase Storage**.
+- Configuré el proyecto para que **backend y frontend se levanten con un solo comando** (Vite + `concurrently`).
+- Conecté el **catálogo de productos** a la base de datos.
+- Actualicé la documentación de instalación de dependencias.
 
-### 📄 2. Cotizaciones y Facturación
-* **Ciclo Comercial:** Creación y consulta de cotizaciones, vinculación con Órdenes de Compra (OC) y generación de facturas.
-* **Gestión de Documentos:** Emisión de facturas detalladas y notas de crédito asociadas.
-* **Seguridad en PDFs:** Generación de documentos comerciales en PDF no editables con almacenamiento seguro.
-* **Notificaciones:** Envío directo de cotizaciones y facturas por correo electrónico.
+### 3. Cotizaciones
+- Generé el **PDF de cotizaciones** y corregí su vista previa.
+- Agregué el **tipo de operación** y el **cálculo de IVA**.
+- Agregué la **anulación con trazabilidad** y las reglas de cambio de estado.
+- Mejoré el listado. Ahora el estado se mantiene al editar.
+- Asocié de forma **persistente** cada cotización con su orden de compra.
 
-### 🧠 3. Módulo de Inteligencia Artificial
-* Integración de modelos predictivos que actúan como apoyo analítico para la gestión comercial y la reposición de stock.
+### 4. Órdenes de compra
+- Conecté los **documentos, la edición y los filtros** con el backend.
+
+### 5. Facturación
+- Desarrollé el módulo de facturación conectado a la base de datos, incluido el **botón para descargar la factura en PDF**.
+- Corregí cómo se guardan las facturas y sus detalles.
+- **Unifiqué los modelos de ventas y facturación** para que no hubiera datos duplicados.
+- Agregué **filtros, vista de detalle y transiciones de estado con trazabilidad**.
+- Ahora la factura tiene un campo de **observación** y **hereda el IVA de la orden de compra**.
+
+### 6. Notas de crédito
+- Agregué la **edición, emisión y anulación** de notas de crédito, con trazabilidad.
+- Ahora la nota de crédito **hereda la moneda y el tipo de operación** de su factura.
+- Al editar, se conserva la fecha de registro original.
+
+### 7. Usuarios, sesión y aplicación general
+- Corregí los **roles y los permisos efectivos**, y mejoré el diseño de la gestión de usuarios.
+- La **sesión ya no se pierde al recargar la página** y ahora maneja el vencimiento correctamente.
+- Corregí el logo, la navegación y la actualización de stock.
+
+### 8. Inventario, proveedores y dashboard
+- Corregí el alta de productos y protegí la edición de lotes. Agregué **pruebas de los límites de stock** y del alta de productos sin lotes.
+- Agregué un **selector de países** al formulario de proveedores.
+- Conecté los **indicadores y la actividad reciente del dashboard** con el backend.
+- Mejoré la tarjeta de alertas de inventario.
+
+### 9. Pruebas y documentación
+- Escribí pruebas unitarias y de integración para clientes, cotizaciones (incluidos los PDFs), facturación, ventas e inventario.
+- Documenté las funciones del backend y del frontend.
+- Subí mis evidencias individuales de la Fase 1 y la Fase 2 en `docs/`.
 
 ---
 
-## 🤖 Modelos de Inteligencia Artificial
+## 🛠️ Tecnologías que usé
 
-Desarrollados en **Python** utilizando **Scikit-Learn**, orientados al apoyo en la toma de decisiones:
-
-| Modelo | Entradas (Features) | Salida (Target) | Propósito |
-| :--- | :--- | :--- | :--- |
-| **⏱️ Tiempo de Llegada** | Puerto de origen, Naviera, Tipo de carga, Mes | Días estimados de arribo | Estimar tiempos de traslado marítimo EE.UU. ➔ Chile. |
-| **💰 Predicción de Precio** | Producto, Fecha, Cantidad | Precio esperado ($) | Proyectar variaciones de precios basadas en historial de ventas. |
-| **📊 Reposición de Stock** | Stock actual, Ventas promedio, Stock mínimo | Días restantes antes del desabastecimiento | Planificar compras y evitar quiebres de inventario. |
+| Área | Tecnologías |
+|------|-------------|
+| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| Backend | Python, Django, Django REST Framework |
+| Base de datos | PostgreSQL (Supabase), Supabase Storage |
+| Documentos | Generación de PDF (cotizaciones y facturas) |
+| Pruebas | Django TestCase / pytest |
+| Control de versiones | Git y GitHub (trabajo por ramas) |
 
 ---
 
-## 🏗️ Arquitectura del Sistema
+## 📅 Línea de tiempo
 
-El sistema utiliza una arquitectura cliente-servidor por capas:
-
-```mermaid
-graph TD
-    A[Actor: Usuario / Operador] -->|HTTP / REST| B[Frontend: React + Tailwind CSS]
-    B -->|API REST| C[Backend: Django REST Framework]
-    C -->|Acceso a Datos| D[(BD: PostgreSQL)]
-    C -->|Solicitud de Predicciones| E[Módulo IA: Scikit-Learn]
-    E -->|Modelos| F1[Predicción Tiempo Llegada]
-    E -->|Modelos| F2[Predicción Precio]
-    E -->|Modelos| F3[Predicción Reposición Stock]
+| Fecha | Hito |
+|-------|------|
+| Sep 24–28 | Modelos, API y frontend de clientes y direcciones |
+| Oct 1–2 | Conexión a Supabase, catálogo de productos, validación de RUT |
+| Oct 20–26 | Facturación, asociación cotización ↔ OC, PDFs en bucket, unificación de ventas y facturación |
+| Oct 29 – Nov 4 | Sesión persistente, IVA, anulaciones con trazabilidad, notas de crédito, usuarios y permisos |
+| Nov 6–8 | Dashboard conectado, RUT opcional para extranjeros, alertas de inventario |
